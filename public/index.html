@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard · Migration Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <div class="mobile-topbar">
+    <div class="brand">
+      <div class="brand-mark">MC</div>
+      <div>Migration Companion<span class="brand-sub">Destination: Prague</span></div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">MC</div>
+        <div>Migration<span class="brand-sub">Destination: Prague</span></div>
+      </div>
+      <nav class="nav-links">
+        <a class="nav-link active" href="/index.html"><span class="nav-icon">📊</span> Dashboard</a>
+        <a class="nav-link" href="/checklist.html"><span class="nav-icon">✅</span> Checklist</a>
+        <a class="nav-link" href="/shopping.html"><span class="nav-icon">🛍️</span> Shopping List</a>
+      </nav>
+      <div class="sidebar-footer">MIGRATION COMPANION<br />v1.0 · PERSONAL</div>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>Welcome back</h1>
+          <p>Here's how your move to Prague is coming along.</p>
+        </div>
+      </div>
+
+      <!-- Departure board countdown -->
+      <div class="card board-card">
+        <div class="board-flaps" id="flap-container">
+          <div class="flap">–</div>
+          <div class="flap">–</div>
+          <div class="flap">–</div>
+        </div>
+        <div class="board-info">
+          <div class="board-label">Days to departure</div>
+          <div class="board-status" id="countdown-text">Loading countdown…</div>
+        </div>
+      </div>
+
+      <!-- Overall progress -->
+      <div class="card progress-card">
+        <div class="progress-header">
+          <h3>Overall Progress</h3>
+          <span class="progress-percent" id="progress-percent">0%</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <!-- Stat cards -->
+      <div class="stat-grid">
+        <div class="card stat-card">
+          <div class="stat-icon">✅</div>
+          <div class="stat-value" id="stat-tasks-remaining">–</div>
+          <div class="stat-label">Tasks Remaining</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon">🛍️</div>
+          <div class="stat-value" id="stat-shopping-remaining">–</div>
+          <div class="stat-label">Shopping Items Remaining</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon">💰</div>
+          <div class="stat-value" id="stat-estimated-cost">–</div>
+          <div class="stat-label">Total Estimated Cost</div>
+        </div>
+        <div class="card stat-card">
+          <div class="stat-icon">💳</div>
+          <div class="stat-value" id="stat-total-spent">–</div>
+          <div class="stat-label">Total Amount Spent</div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <nav class="bottom-nav">
+    <a class="nav-link active" href="/index.html"><span class="nav-icon">📊</span> Dashboard</a>
+    <a class="nav-link" href="/checklist.html"><span class="nav-icon">✅</span> Checklist</a>
+    <a class="nav-link" href="/shopping.html"><span class="nav-icon">🛍️</span> Shopping</a>
+  </nav>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/dashboard.js"></script>
+</body>
+</html>

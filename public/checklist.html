@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checklist · Migration Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <div class="mobile-topbar">
+    <div class="brand">
+      <div class="brand-mark">MC</div>
+      <div>Migration Companion<span class="brand-sub">Destination: Prague</span></div>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">MC</div>
+        <div>Migration<span class="brand-sub">Destination: Prague</span></div>
+      </div>
+      <nav class="nav-links">
+        <a class="nav-link" href="/index.html"><span class="nav-icon">📊</span> Dashboard</a>
+        <a class="nav-link active" href="/checklist.html"><span class="nav-icon">✅</span> Checklist</a>
+        <a class="nav-link" href="/shopping.html"><span class="nav-icon">🛍️</span> Shopping List</a>
+      </nav>
+      <div class="sidebar-footer">MIGRATION COMPANION<br />v1.0 · PERSONAL</div>
+    </aside>
+
+    <main class="main-content">
+      <div class="page-header">
+        <div>
+          <h1>Smart Checklist</h1>
+          <p>Everything you need to sort out before departure.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <input type="text" class="search-input" id="search-input" placeholder="Search tasks…" />
+        <select id="filter-category">
+          <option value="All">All Categories</option>
+          <option>Documents</option>
+          <option>Clothes</option>
+          <option>Electronics</option>
+          <option>Medicines</option>
+          <option>Travel</option>
+          <option>Finance</option>
+          <option>Miscellaneous</option>
+        </select>
+        <select id="sort-by">
+          <option value="newest">Newest First</option>
+          <option value="priority">Sort by Priority</option>
+          <option value="completion">Sort by Completion</option>
+        </select>
+        <button class="btn btn-primary" id="add-btn">+ Add Task</button>
+      </div>
+
+      <div class="list-panel" id="list-panel">
+        <!-- items injected via JS -->
+      </div>
+
+      <div class="empty-state" id="empty-state" style="display:none;">
+        <div class="empty-icon">📋</div>
+        <p>No tasks yet. Add your first one to get started.</p>
+      </div>
+    </main>
+  </div>
+
+  <nav class="bottom-nav">
+    <a class="nav-link" href="/index.html"><span class="nav-icon">📊</span> Dashboard</a>
+    <a class="nav-link active" href="/checklist.html"><span class="nav-icon">✅</span> Checklist</a>
+    <a class="nav-link" href="/shopping.html"><span class="nav-icon">🛍️</span> Shopping</a>
+  </nav>
+
+  <!-- Add / Edit Modal -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal">
+      <h2 id="modal-title">Add Task</h2>
+      <form id="item-form">
+        <input type="hidden" id="item-id" />
+        <div class="form-group">
+          <label for="item-title">Title</label>
+          <input type="text" id="item-title" placeholder="e.g. Renew passport" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="item-category">Category</label>
+            <select id="item-category">
+              <option>Documents</option>
+              <option>Clothes</option>
+              <option>Electronics</option>
+              <option>Medicines</option>
+              <option>Travel</option>
+              <option>Finance</option>
+              <option selected>Miscellaneous</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="item-priority">Priority</label>
+            <select id="item-priority">
+              <option>Low</option>
+              <option selected>Medium</option>
+              <option>High</option>
+            </select>
+          </div>
+        </div>
+        <div class="checkbox-row">
+          <input type="checkbox" id="item-completed" />
+          <label for="item-completed">Mark as completed</label>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-secondary" id="cancel-btn">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/ui.js"></script>
+  <script src="/js/checklist.js"></script>
+</body>
+</html>
